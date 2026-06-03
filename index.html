@@ -1,0 +1,2524 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Felix lädt dich ein 💗</title>
+  <meta name="description" content="Eine freche Date-Einladung von Felix." />
+  <style>
+    :root{
+      --pink:#ff1387;
+      --pink2:#ff5caf;
+      --purple:#8f5cff;
+      --dark:#24222a;
+      --muted:#686272;
+      --card:rgba(255,255,255,.78);
+      --line:rgba(255,255,255,.65);
+      --shadow: 0 22px 60px rgba(164, 65, 146, .22);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;color:var(--dark)}
+    body{
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 214, 205, .95), transparent 32%),
+        radial-gradient(circle at 86% 8%, rgba(210, 213, 255, .95), transparent 38%),
+        radial-gradient(circle at 64% 94%, rgba(255, 200, 226, .9), transparent 35%),
+        linear-gradient(135deg, #fff4f1, #f3f0ff 48%, #fff3fa);
+      overflow-x:hidden;
+      position:relative;
+    }
+    body::before,
+    body::after{
+      content:"";
+      position:fixed;
+      inset:auto;
+      width:420px;
+      height:420px;
+      border-radius:50%;
+      filter:blur(60px);
+      opacity:.28;
+      pointer-events:none;
+      z-index:0;
+      animation:bgFloat 14s ease-in-out infinite;
+    }
+    body::before{
+      left:-120px;
+      top:18%;
+      background:radial-gradient(circle, rgba(255,95,171,.45), rgba(255,95,171,.08), transparent 70%);
+    }
+    body::after{
+      right:-130px;
+      bottom:10%;
+      background:radial-gradient(circle, rgba(143,92,255,.42), rgba(143,92,255,.08), transparent 70%);
+      animation-delay:4s;
+    }
+    @keyframes bgFloat{
+      0%,100%{transform:translateY(0) translateX(0) scale(1)}
+      50%{transform:translateY(-28px) translateX(24px) scale(1.08)}
+    }
+    .bgSparkles{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .bgSparkles span{
+      position:absolute;
+      color:rgba(255,19,135,.22);
+      text-shadow:0 0 12px rgba(255,255,255,.9);
+      animation:bgTwinkle 3.2s ease-in-out infinite;
+      font-weight:900;
+    }
+    .bgSparkles .b1{left:6%;top:14%;font-size:18px}
+    .bgSparkles .b2{left:18%;top:72%;font-size:15px;animation-delay:.6s}
+    .bgSparkles .b3{left:47%;top:10%;font-size:20px;animation-delay:1.2s}
+    .bgSparkles .b4{right:10%;top:20%;font-size:16px;animation-delay:.9s}
+    .bgSparkles .b5{right:20%;bottom:14%;font-size:19px;animation-delay:1.8s}
+    .bgSparkles .b6{left:58%;bottom:20%;font-size:14px;animation-delay:2.3s}
+    @keyframes bgTwinkle{
+      0%,100%{opacity:.15;transform:scale(.8) rotate(0deg)}
+      50%{opacity:.9;transform:scale(1.2) rotate(18deg)}
+    }
+    .wrap{width:min(1120px, calc(100% - 28px)); margin:0 auto; padding:18px 0 56px}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 18px; border:1px solid var(--line); border-radius:999px;
+      background:rgba(255,255,255,.72); backdrop-filter: blur(16px); box-shadow:0 12px 35px rgba(71, 48, 80, .08);
+      position:sticky;top:12px;z-index:20;
+    }
+    .logo{font-weight:950;letter-spacing:-.06em;font-size:clamp(24px,5vw,34px);color:var(--pink);line-height:1}
+    .pill{font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pink),var(--pink2));border-radius:999px;padding:10px 14px;box-shadow:0 8px 24px rgba(255, 19, 135, .25)}
+    .hero{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:36px;padding:68px 0 24px}
+    .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);font-weight:900}
+    h1{font-size:clamp(43px, 8vw, 82px);line-height:.88;letter-spacing:-.08em;margin:15px 0 22px}
+    .lead{font-size:clamp(18px, 2.4vw, 25px);line-height:1.18;color:#4f4b54;font-weight:750;max-width:700px;margin:0 0 30px}
+    .ctaRow{display:flex;gap:12px;flex-wrap:wrap}
+    button, .button{
+      border:0;cursor:pointer;border-radius:999px;padding:17px 24px;font-size:17px;font-weight:950;
+      color:#fff;background:linear-gradient(135deg,var(--pink),var(--pink2));box-shadow:0 14px 32px rgba(255, 19, 135, .28);
+      text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .16s ease, opacity .16s ease, box-shadow .16s ease;
+    }
+    button:hover,.button:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(255, 19, 135, .34)}
+    .ghost{background:rgba(255,255,255,.72);color:#27232d;border:1px solid rgba(255,255,255,.86);box-shadow:0 12px 28px rgba(60, 35, 70, .09)}
+    .phone{
+      margin-left:auto;width:min(390px,92vw);aspect-ratio:9/16;border:6px solid #252228;border-radius:48px;
+      background:linear-gradient(160deg,#ffc5e6,#f2e6ff 62%,#ffdff2);position:relative;box-shadow:0 28px 70px rgba(35,28,40,.26);
+      padding:34px 20px;overflow:hidden;
+    }
+    .notch{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:112px;height:33px;border-radius:999px;background:#050507;z-index:2}
+    .inviteCard{
+      background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.62);border-radius:28px;padding:27px 16px;text-align:center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 18px 45px rgba(128, 61, 130, .16);
+      backdrop-filter: blur(14px);
+    }
+    .smallCaps{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#765b7d;font-weight:900}
+    .phone h2{font-size:27px;line-height:1.02;margin:14px 0 18px;letter-spacing:-.04em}
+    .mascot{height:175px;border-radius:22px;background:#fff;display:grid;place-items:center;margin:0 auto 20px;max-width:215px;border:1px solid rgba(255,255,255,.7);font-size:72px}
+    .miniHeart{position:absolute;color:rgba(255,19,135,.42);font-size:30px;animation:float 4.2s ease-in-out infinite}
+    .h1{left:18px;top:210px}.h2{right:18px;bottom:118px;animation-delay:.9s}.h3{left:40px;bottom:82px;animation-delay:1.6s}
+    @keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+    main{margin-top:10px}
+    .panel{
+      display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+      padding:26px;backdrop-filter: blur(18px);margin-top:20px;
+    }
+    .panel.active{display:block;animation:pop .22s ease-out}
+    @keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .stepTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+    .stepTop h2{font-size:clamp(28px,5vw,44px);line-height:.94;letter-spacing:-.055em;margin:0}
+    .counter{font-weight:950;color:var(--pink);background:#fff;border-radius:999px;padding:10px 13px;white-space:nowrap}
+    .sub{color:var(--muted);font-weight:700;margin:9px 0 0;font-size:16px}
+    .grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:13px;margin-top:18px}
+    .option{
+      min-height:111px;padding:18px;border-radius:22px;background:rgba(255,255,255,.72);border:2px solid rgba(255,255,255,.72);
+      box-shadow:0 12px 28px rgba(89,54,95,.08);cursor:pointer;transition:.16s ease;position:relative;overflow:hidden;
+    }
+    .option:hover{transform:translateY(-2px)}
+    .option.selected{border-color:var(--pink);background:#fff;box-shadow:0 18px 36px rgba(255,19,135,.16)}
+    .option b{display:block;font-size:18px;letter-spacing:-.025em}
+    .option span{display:block;color:#6a6470;font-size:14px;font-weight:700;margin-top:6px;line-height:1.25}
+    .emoji{font-size:27px;margin-bottom:7px;display:block}
+    .actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .danger{background:rgba(255,255,255,.78);color:#27232d;border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 28px rgba(60, 35, 70, .09)}
+    .summary{
+      background:#fff;border-radius:24px;padding:20px;border:1px solid rgba(255,255,255,.8);box-shadow:0 15px 34px rgba(82,45,95,.10);
+      font-weight:750;color:#403a46;line-height:1.45;
+    }
+    .summary strong{color:var(--pink)}
+    .toast{
+      position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(90px);opacity:0;
+      background:#24222a;color:#fff;border-radius:999px;padding:13px 18px;font-weight:850;z-index:99;box-shadow:0 15px 30px rgba(0,0,0,.18);transition:.22s ease;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .fineprint{font-size:13px;color:#726a76;font-weight:650;line-height:1.35;margin-top:16px}
+    textarea{
+      width:100%;min-height:128px;resize:vertical;border-radius:18px;border:1px solid rgba(130,104,142,.22);
+      background:rgba(255,255,255,.76);padding:14px;font:inherit;font-weight:650;color:#38313d;outline:none;
+    }
+    .noBox{display:none;margin-top:18px;background:#fff;border-radius:20px;padding:18px;font-weight:800;color:#514b56}
+    .noBox.show{display:block}
+    .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:900;color:var(--pink);background:#fff;border-radius:999px;padding:7px 10px}
+    .::before{left:1px;transform:rotate(-18deg)}
+    .::after{right:1px;transform:rotate(18deg)}
+
+
+    .minnieImg{
+      position:absolute;
+      pointer-events:none;
+      user-select:none;
+      z-index:1;
+      filter:drop-shadow(0 18px 22px rgba(73,35,72,.18));
+    }
+    .phoneMinnie{
+      right:-18px;
+      bottom:-4px;
+      width:156px;
+      transform:rotate(-8deg);
+      opacity:.96;
+    }
+    .heroMinnieFloat{
+      position:absolute;
+      right:26px;
+      bottom:30px;
+      width:128px;
+      opacity:.22;
+      transform:rotate(-8deg);
+      pointer-events:none;
+      z-index:0;
+    }
+    .panelMinnie{
+      right:-8px;
+      bottom:-16px;
+      width:128px;
+      opacity:.20;
+      transform:rotate(-8deg);
+    }
+    .panelMinnie.left{
+      left:-18px;
+      right:auto;
+      top:18px;
+      bottom:auto;
+      width:92px;
+      opacity:.16;
+      transform:rotate(12deg);
+    }
+    .panel > *:not(.minnieImg){
+      position:relative;
+      z-index:2;
+    }
+    .minnieBadge{
+      display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+      color:#4e4654;background:#fff;border:1px solid rgba(255,255,255,.9);border-radius:999px;
+      padding:9px 12px;font-weight:900;font-size:13px;box-shadow:0 10px 22px rgba(82,45,95,.08);
+    }
+    .mascot{
+      overflow:hidden;
+      background:linear-gradient(135deg,#fff,#ffe8f4);
+    }
+    .mascotMinnie{
+      width:132px;
+      max-height:165px;
+      object-fit:contain;
+      filter:drop-shadow(0 12px 18px rgba(95,46,92,.18));
+    }
+    @media (max-width:860px){
+      .phoneMinnie{width:135px;right:-22px;bottom:-8px}
+      .panelMinnie{width:108px;opacity:.18}
+      .panelMinnie.left{width:74px;opacity:.13}
+    }
+
+
+    .shakeWrong{
+      animation:wrongShake .42s ease-in-out;
+      background:linear-gradient(135deg,#2d2932,#5b4d63) !important;
+    }
+    @keyframes wrongShake{
+      0%,100%{transform:translateX(0)}
+      18%{transform:translateX(-9px) rotate(-2deg)}
+      36%{transform:translateX(8px) rotate(2deg)}
+      54%{transform:translateX(-6px) rotate(-1deg)}
+      72%{transform:translateX(5px) rotate(1deg)}
+    }
+    .minnieRain{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .minnieRain img{
+      position:absolute;
+      width:64px;
+      opacity:.105;
+      filter:drop-shadow(0 12px 16px rgba(73,35,72,.12));
+    }
+    .mr1{left:3%;top:12%;transform:rotate(-12deg)}
+    .mr2{right:5%;top:20%;transform:rotate(13deg);width:74px!important}
+    .mr3{left:7%;top:48%;transform:rotate(10deg);width:54px!important}
+    .mr4{right:8%;top:56%;transform:rotate(-14deg)}
+    .mr5{left:15%;bottom:7%;transform:rotate(8deg);width:72px!important}
+    .mr6{right:18%;bottom:9%;transform:rotate(-8deg);width:58px!important}
+    .choiceMinnie{
+      position:absolute;
+      right:12px;
+      top:10px;
+      width:42px;
+      opacity:.20;
+      pointer-events:none;
+      filter:drop-shadow(0 10px 13px rgba(73,35,72,.12));
+    }
+    .option{padding-right:66px}
+
+    .sceneThumb{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      min-height:64px;
+      margin:10px 0 2px;
+      padding:8px 10px;
+      border-radius:16px;
+      background:linear-gradient(135deg, rgba(255,255,255,.98), rgba(255,236,246,.88));
+      border:1px solid rgba(255,255,255,.92);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 8px 18px rgba(99,54,95,.07);
+      overflow:hidden;
+    }
+    .sceneThumb span{
+      font-size:25px;
+      line-height:1;
+      filter:drop-shadow(0 5px 8px rgba(95,46,92,.08));
+    }
+    .sceneThumb .tiny{
+      font-size:18px;
+      opacity:.92;
+    }
+    .sceneThumb .small{
+      font-size:21px;
+    }
+    .sceneThumb .line{
+      width:22px;
+      height:3px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#ff80be,#ffbfdc);
+      opacity:.65;
+    }
+    .sceneThumb .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#ff5caf;
+      opacity:.75;
+    }
+
+    .bigMinnieCenter{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%) rotate(-7deg);
+      width:210px;
+      opacity:.055;
+      pointer-events:none;
+      z-index:0;
+    }
+
+
+    .jumpMode{
+      position:fixed !important;
+      z-index:1000 !important;
+      transition:left .18s ease, top .18s ease, transform .12s ease !important;
+    }
+    .wrongHint{
+      position:fixed;
+      left:50%;
+      top:78px;
+      transform:translateX(-50%);
+      z-index:1200;
+      background:#24222a;
+      color:#fff;
+      border-radius:999px;
+      padding:13px 18px;
+      font-weight:950;
+      box-shadow:0 18px 40px rgba(0,0,0,.22);
+      opacity:0;
+      pointer-events:none;
+      transition:.22s ease;
+      text-align:center;
+      max-width:calc(100vw - 28px);
+    }
+    .wrongHint.show{opacity:1;transform:translateX(-50%) translateY(6px)}
+    .heartConfetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:1300;
+    }
+    .heartConfetti span{
+      position:absolute;
+      bottom:-30px;
+      font-size:22px;
+      animation:heartFly 1.65s ease-out forwards;
+      filter:drop-shadow(0 10px 12px rgba(110,35,95,.18));
+    }
+    @keyframes heartFly{
+      0%{transform:translateY(0) scale(.75) rotate(0deg);opacity:0}
+      12%{opacity:1}
+      100%{transform:translateY(-112vh) scale(1.35) rotate(28deg);opacity:0}
+    }
+    .minniePopup{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:1250;
+      background:rgba(36,34,42,.18);
+      backdrop-filter:blur(6px);
+      padding:20px;
+    }
+    .minniePopup.show{display:flex;animation:popupFade .18s ease-out}
+    @keyframes popupFade{from{opacity:0}to{opacity:1}}
+    .minniePopupCard{
+      width:min(360px, 92vw);
+      background:rgba(255,255,255,.96);
+      border:1px solid rgba(255,255,255,.92);
+      border-radius:30px;
+      padding:22px 20px 20px;
+      text-align:center;
+      box-shadow:0 28px 70px rgba(47,28,52,.24);
+      position:relative;
+      animation:popupPop .24s ease-out;
+    }
+    @keyframes popupPop{from{transform:scale(.88) translateY(12px);opacity:.4}to{transform:scale(1) translateY(0);opacity:1}}
+    .minniePopupCard img{
+      width:134px;
+      max-height:160px;
+      object-fit:contain;
+      filter:drop-shadow(0 16px 20px rgba(95,46,92,.16));
+    }
+    .minniePopupCard h3{
+      margin:8px 0 7px;
+      font-size:28px;
+      line-height:1;
+      letter-spacing:-.055em;
+      color:#ff1387;
+    }
+    .minniePopupCard p{
+      margin:0;
+      color:#5d5663;
+      font-weight:800;
+      line-height:1.32;
+    }
+    .popupClose{
+      position:absolute;
+      top:10px;
+      right:10px;
+      width:38px;
+      height:38px;
+      padding:0;
+      background:#fff;
+      color:#4a4350;
+      border:1px solid rgba(0,0,0,.05);
+      box-shadow:0 10px 22px rgba(82,45,95,.10);
+      font-size:24px;
+      line-height:1;
+    }
+    .certificate{
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,19,135,.10), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(143,92,255,.10), transparent 30%),
+        linear-gradient(135deg,#fff,#fff2f8);
+      border:2px solid rgba(255,19,135,.18);
+      border-radius:28px;
+      padding:22px;
+      box-shadow:0 18px 42px rgba(82,45,95,.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .certificateTop{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:14px;
+    }
+    .certificateTop img{
+      width:78px;
+      max-height:92px;
+      object-fit:contain;
+      filter:drop-shadow(0 12px 14px rgba(95,46,92,.12));
+    }
+    .certificateTitle{
+      font-size:clamp(26px,5vw,42px);
+      line-height:.96;
+      letter-spacing:-.06em;
+      font-weight:950;
+      color:#ff1387;
+    }
+    .certificateText{
+      font-size:16px;
+      line-height:1.36;
+      font-weight:850;
+      color:#4b4350;
+      background:rgba(255,255,255,.74);
+      border-radius:18px;
+      padding:14px 15px;
+      margin-bottom:14px;
+    }
+    .certificateGrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin:14px 0;
+    }
+    .certItem{
+      background:#fff;
+      border:1px solid rgba(255,255,255,.8);
+      border-radius:18px;
+      padding:12px;
+      box-shadow:0 10px 22px rgba(82,45,95,.07);
+    }
+    .certItem small{
+      display:block;
+      color:#ff1387;
+      font-weight:950;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:11px;
+      margin-bottom:5px;
+    }
+    .certItem b{
+      display:block;
+      color:#38313d;
+      font-size:15px;
+      line-height:1.22;
+    }
+    .stamp{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      margin-top:10px;
+      padding:12px 16px;
+      border:3px solid #ff1387;
+      border-radius:999px;
+      color:#ff1387;
+      font-weight:950;
+      transform:rotate(-2deg);
+      background:rgba(255,255,255,.82);
+      box-shadow:0 12px 25px rgba(255,19,135,.12);
+    }
+    @media (max-width:640px){
+      .certificateGrid{grid-template-columns:1fr}
+      .certificateTop{align-items:flex-start}
+      .certificateTop img{width:64px}
+    }
+    
+    .minnieGuide{
+      position:fixed;
+      right:12px;
+      bottom:18px;
+      z-index:32;
+      display:flex;
+      align-items:flex-end;
+      gap:10px;
+      max-width:355px;
+      pointer-events:none;
+    }
+    .minnieFigureWrap{
+      position:relative;
+      width:168px;
+      height:230px;
+      flex:0 0 auto;
+    }
+    .minnieGuide img{
+      width:168px;
+      max-height:230px;
+      object-fit:contain;
+      position:absolute;
+      left:0;
+      bottom:0;
+      z-index:2;
+      pointer-events:auto;
+      cursor:pointer;
+      transform-origin:center bottom;
+      filter:drop-shadow(0 24px 26px rgba(60,35,70,.24));
+    }
+    .minnieGlow{
+      position:absolute;
+      left:50%;
+      bottom:16px;
+      transform:translateX(-50%);
+      width:118px;
+      height:118px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,19,135,.30), rgba(255,92,175,.12), transparent 70%);
+      filter:blur(6px);
+      animation:minnieGlowPulse 2.2s ease-in-out infinite;
+      z-index:0;
+    }
+    @keyframes minnieGlowPulse{
+      50%{transform:translateX(-50%) scale(1.12); opacity:.85}
+    }
+    .minnieSparkles{
+      position:absolute;
+      inset:0;
+      z-index:3;
+      pointer-events:none;
+    }
+    .minnieSparkles span{
+      position:absolute;
+      color:#ff4aa7;
+      text-shadow:0 0 10px rgba(255,255,255,.9), 0 0 18px rgba(255,92,175,.45);
+      animation:twinkle 1.8s ease-in-out infinite;
+      font-weight:900;
+    }
+    .minnieSparkles .sp1{left:8px; top:20px; font-size:19px}
+    .minnieSparkles .sp2{right:14px; top:34px; font-size:17px; animation-delay:.3s}
+    .minnieSparkles .sp3{left:18px; bottom:56px; font-size:15px; animation-delay:.7s}
+    .minnieSparkles .sp4{right:6px; bottom:78px; font-size:18px; animation-delay:1s}
+    .minnieSparkles .sp5{left:50%; top:0; font-size:14px; animation-delay:1.2s}
+    @keyframes twinkle{
+      0%,100%{opacity:.2; transform:scale(.6) rotate(0deg)}
+      50%{opacity:1; transform:scale(1.18) rotate(16deg)}
+    }
+    .guideBubble{
+      background:rgba(255,255,255,.96);
+      border:1px solid rgba(255,255,255,.92);
+      border-radius:22px 22px 6px 22px;
+      padding:13px 14px;
+      box-shadow:0 18px 42px rgba(47,28,52,.18);
+      width:186px;
+      margin-bottom:22px;
+      position:relative;
+      z-index:4;
+    }
+    .guideBubble b{
+      display:block;
+      color:#ff1387;
+      font-size:14px;
+      font-weight:950;
+      margin-bottom:5px;
+    }
+    .guideBubble p{
+      margin:0;
+      color:#4f4854;
+      font-size:13px;
+      line-height:1.25;
+      font-weight:850;
+    }
+    .guidePose.pose-welcome{animation:poseWelcome 2.8s ease-in-out infinite}
+    .guidePose.pose-happy{animation:poseHappy 1.8s ease-in-out infinite}
+    .guidePose.pose-thinking{animation:poseThinking 2.4s ease-in-out infinite}
+    .guidePose.pose-point{animation:posePoint 2s ease-in-out infinite}
+    .guidePose.pose-skeptical{animation:poseSkeptical 2.1s ease-in-out infinite}
+    .guidePose.pose-shocked{animation:poseShocked 1.4s ease-in-out infinite}
+    .guidePose.pose-secret{animation:poseSecret 1.8s ease-in-out infinite}
+    .guidePose.pose-approve{animation:poseApprove 2s ease-in-out infinite}
+
+    @keyframes poseWelcome{
+      0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}
+      50%{transform:translateY(-8px) rotate(2deg) scale(1.03)}
+    }
+    @keyframes poseHappy{
+      0%,100%{transform:translateY(0) rotate(-6deg) scale(1.02)}
+      50%{transform:translateY(-13px) rotate(3deg) scale(1.08)}
+    }
+    @keyframes poseThinking{
+      0%,100%{transform:translateY(0) translateX(0) rotate(5deg) scale(.98)}
+      50%{transform:translateY(-4px) translateX(-8px) rotate(1deg) scale(1.01)}
+    }
+    @keyframes posePoint{
+      0%,100%{transform:translateY(0) rotate(-10deg) scale(1.03)}
+      50%{transform:translateY(-8px) rotate(-15deg) scale(1.06)}
+    }
+    @keyframes poseSkeptical{
+      0%,100%{transform:translateY(0) rotate(8deg) scale(1) scaleX(-1)}
+      50%{transform:translateY(-3px) rotate(2deg) scale(1.03) scaleX(-1)}
+    }
+    @keyframes poseShocked{
+      0%,100%{transform:translateY(0) rotate(5deg) scale(1.02)}
+      35%{transform:translateY(-14px) rotate(-1deg) scale(1.11)}
+      70%{transform:translateY(-4px) rotate(7deg) scale(1.06)}
+    }
+    @keyframes poseSecret{
+      0%,100%{transform:translateY(0) rotate(-12deg) scale(1.04)}
+      50%{transform:translateY(-10px) rotate(-18deg) scale(1.1)}
+    }
+    @keyframes poseApprove{
+      0%,100%{transform:translateY(0) rotate(-2deg) scale(1.04)}
+      50%{transform:translateY(-12px) rotate(2deg) scale(1.11)}
+    }
+
+
+    .guideReaction{
+      position:absolute;
+      left:-12px;
+      top:-14px;
+      max-width:216px;
+      background:#fff;
+      border:1px solid rgba(255,255,255,.92);
+      color:#4e4654;
+      border-radius:18px 18px 18px 6px;
+      padding:9px 12px;
+      font-size:13px;
+      font-weight:900;
+      box-shadow:0 14px 30px rgba(47,28,52,.16);
+      opacity:0;
+      transform:translateY(10px) scale(.92);
+      transition:.22s ease;
+      z-index:5;
+    }
+    .guideReaction.show{
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+    .secretOverlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:1450;
+      background:rgba(31,24,36,.42);
+      backdrop-filter:blur(8px);
+      padding:18px;
+    }
+    .secretOverlay.show{
+      display:flex;
+      animation:popupFade .2s ease-out;
+    }
+    .secretCard{
+      width:min(740px, 96vw);
+      max-height:min(92vh, 980px);
+      overflow:auto;
+      background:linear-gradient(135deg,#fff7fb,#fff 45%,#fff0f9);
+      border:1px solid rgba(255,255,255,.95);
+      border-radius:34px;
+      padding:24px;
+      box-shadow:0 30px 80px rgba(32,20,40,.28);
+      position:relative;
+    }
+    .secretTop{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:12px;
+    }
+    .secretTop img{
+      width:110px;
+      max-height:150px;
+      object-fit:contain;
+      filter:drop-shadow(0 18px 22px rgba(95,46,92,.18));
+      animation:poseHappy 2s ease-in-out infinite;
+    }
+    .secretEyebrow{
+      color:#ff1387;
+      font-weight:950;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:12px;
+    }
+    .secretTop h2{
+      margin:4px 0 0;
+      font-size:clamp(28px,5vw,44px);
+      line-height:.95;
+      letter-spacing:-.06em;
+    }
+    .secretLead{
+      margin:0 0 16px;
+      color:#4f4854;
+      font-size:17px;
+      line-height:1.35;
+      font-weight:800;
+    }
+    .secretBox{
+      background:#fff;
+      border-radius:24px;
+      padding:18px;
+      box-shadow:0 14px 30px rgba(82,45,95,.08);
+      border:1px solid rgba(255,255,255,.92);
+      margin-bottom:16px;
+    }
+    .secretLabel{
+      color:#ff1387;
+      font-weight:950;
+      text-transform:uppercase;
+      letter-spacing:.09em;
+      font-size:12px;
+      margin-bottom:6px;
+    }
+    .secretName{
+      font-size:32px;
+      line-height:1;
+      font-weight:950;
+      letter-spacing:-.05em;
+      color:#2d2732;
+      margin-bottom:10px;
+    }
+    .secretText{
+      margin:0;
+      color:#4e4654;
+      font-weight:800;
+      line-height:1.35;
+    }
+    .secretActions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:8px;
+    }
+    .secretFine{
+      margin-top:14px;
+      color:#736a77;
+      font-size:13px;
+      font-weight:850;
+    }
+    @media (max-width:980px){
+      .minnieGuide{
+        right:4px;
+        bottom:10px;
+        max-width:296px;
+      }
+      .minnieFigureWrap{
+        width:118px;
+        height:172px;
+      }
+      .minnieGuide img{
+        width:118px;
+        max-height:172px;
+      }
+      .guideBubble{
+        width:160px;
+        margin-bottom:14px;
+      }
+      .guideReaction{
+        left:auto;
+        right:90px;
+        top:-8px;
+        max-width:170px;
+      }
+    }
+    @media (max-width:620px){
+      .minnieGuide{
+        max-width:250px;
+      }
+      .minnieFigureWrap{
+        width:92px;
+        height:138px;
+      }
+      .minnieGuide img{
+        width:92px;
+        max-height:138px;
+      }
+      .guideBubble{
+        width:146px;
+        padding:11px 12px;
+        margin-bottom:8px;
+      }
+      .guideBubble b{
+        font-size:12px;
+      }
+      .guideBubble p{
+        font-size:11px;
+      }
+      .guideReaction{
+        right:72px;
+        max-width:144px;
+        font-size:11px;
+      }
+      .secretTop{
+        align-items:flex-start;
+      }
+      .secretTop img{
+        width:84px;
+      }
+      .secretName{
+        font-size:26px;
+      }
+    }
+
+    .clickHeart{
+      position:fixed;
+      left:0;
+      top:0;
+      z-index:1400;
+      pointer-events:none;
+      animation:clickHeartFly .88s ease-out forwards;
+      font-size:20px;
+      filter:drop-shadow(0 10px 12px rgba(110,35,95,.16));
+    }
+    @keyframes clickHeartFly{
+      from{transform:translate(-50%,-50%) scale(.75);opacity:1}
+      to{transform:translate(-50%,-92px) scale(1.55) rotate(18deg);opacity:0}
+    }
+    .desireCard{
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(255,255,255,.82);
+      border-radius:24px;
+      padding:24px;
+      margin-top:18px;
+      box-shadow:0 15px 34px rgba(82,45,95,.10);
+      position:relative;
+      overflow:hidden;
+    }
+    .desireCard::after{
+      content:"";
+      position:absolute;
+      right:-20px;
+      bottom:-24px;
+      width:160px;
+      height:160px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,19,135,.18), transparent 68%);
+    }
+    .desireValue{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:2;
+      margin-bottom:18px;
+    }
+    .desireValue span{
+      width:78px;
+      height:78px;
+      border-radius:24px;
+      background:linear-gradient(135deg,#8f5cff,#ff1387);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-size:34px;
+      font-weight:950;
+      box-shadow:0 14px 30px rgba(143,92,255,.24);
+    }
+    .desireValue b{
+      font-size:clamp(24px,4vw,38px);
+      letter-spacing:-.055em;
+      color:#2d2732;
+    }
+    .desireText{
+      font-size:17px;
+      line-height:1.35;
+      color:#514b56;
+      font-weight:850;
+      background:#fff;
+      border-radius:18px;
+      padding:14px 16px;
+      margin:18px 0 0;
+      position:relative;
+      z-index:2;
+    }
+    .stampImpact{
+      position:absolute;
+      right:18px;
+      bottom:18px;
+      border:4px solid #ff1387;
+      color:#ff1387;
+      background:rgba(255,255,255,.78);
+      border-radius:18px;
+      padding:12px 14px;
+      font-size:18px;
+      font-weight:950;
+      letter-spacing:.03em;
+      transform:rotate(-12deg) scale(2.1);
+      opacity:0;
+      animation:stampIn .55s ease-out .25s forwards;
+      box-shadow:0 16px 30px rgba(255,19,135,.16);
+    }
+    @keyframes stampIn{
+      0%{transform:rotate(-12deg) scale(2.1);opacity:0}
+      58%{transform:rotate(-12deg) scale(.88);opacity:1}
+      76%{transform:rotate(-12deg) scale(1.06);opacity:1}
+      100%{transform:rotate(-12deg) scale(1);opacity:1}
+    }
+    @media (max-width:980px){
+      .minnieGuide img{width:118px}
+      .guideBubble{width:168px;margin-bottom:9px}
+    }
+    @media (max-width:640px){
+
+
+    .minnieGuide{
+      pointer-events:none;
+    }
+    .minnieGuide img{
+      pointer-events:auto;
+      cursor:pointer;
+      transition:transform .25s ease, filter .25s ease;
+      transform-origin:center bottom;
+    }
+    .guideReaction{
+      position:absolute;
+      left:-14px;
+      top:-18px;
+      max-width:210px;
+      background:#fff;
+      border:1px solid rgba(255,255,255,.92);
+      color:#4e4654;
+      border-radius:18px 18px 18px 6px;
+      padding:9px 12px;
+      font-size:13px;
+      font-weight:900;
+      box-shadow:0 14px 30px rgba(47,28,52,.16);
+      opacity:0;
+      transform:translateY(10px) scale(.92);
+      transition:.22s ease;
+      z-index:3;
+    }
+    .guideReaction.show{
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+    .guidePose.pose-welcome{transform:translateY(0) rotate(-2deg) scale(1)}
+    .guidePose.pose-happy{transform:translateY(-6px) rotate(-5deg) scale(1.03)}
+    .guidePose.pose-thinking{transform:translateY(-2px) rotate(4deg) scale(.99)}
+    .guidePose.pose-point{transform:translateY(-4px) rotate(-10deg) scale(1.03)}
+    .guidePose.pose-skeptical{transform:translateY(0) rotate(7deg) scale(.98) scaleX(-1)}
+    .guidePose.pose-shocked{transform:translateY(-8px) rotate(6deg) scale(1.09)}
+    .guidePose.pose-secret{transform:translateY(-3px) rotate(-12deg) scale(1.06)}
+    .guidePose.pose-approve{transform:translateY(-7px) rotate(-1deg) scale(1.08)}
+    .secretOption{
+      display:none;
+      border:2px dashed rgba(255,19,135,.36);
+      background:linear-gradient(135deg, rgba(255,255,255,.86), rgba(255,226,241,.96));
+      animation:secretPulse 1.8s ease-in-out infinite;
+    }
+    .secretOption.show{
+      display:block;
+    }
+    @keyframes secretPulse{
+      50%{box-shadow:0 16px 30px rgba(255,19,135,.16)}
+    }
+    .rewardCard{
+      margin-top:16px;
+      background:linear-gradient(135deg,#fff7fb,#fff);
+      border:1px solid rgba(255,255,255,.92);
+      border-radius:24px;
+      padding:18px;
+      box-shadow:0 14px 30px rgba(82,45,95,.10);
+    }
+    .rewardCard h3{
+      margin:0 0 8px;
+      color:#ff1387;
+      font-size:24px;
+      line-height:1;
+      letter-spacing:-.04em;
+    }
+    .rewardCard p{
+      margin:0 0 12px;
+      color:#544d59;
+      font-weight:800;
+      line-height:1.32;
+    }
+    .rewardReveal{
+      display:none;
+      margin-top:12px;
+      background:#fff;
+      border-radius:18px;
+      padding:14px;
+      color:#433d49;
+      font-weight:850;
+      line-height:1.35;
+      box-shadow:0 10px 20px rgba(82,45,95,.08);
+    }
+    .rewardReveal.show{
+      display:block;
+      animation:pop .22s ease-out;
+    }
+
+
+    .signatureWrap{
+      margin-top:18px;
+      background:linear-gradient(135deg,#fff,#fff8fc);
+      border:1px solid rgba(255,255,255,.92);
+      border-radius:24px;
+      padding:18px;
+      box-shadow:0 14px 30px rgba(82,45,95,.08);
+    }
+    .signatureWrap h3{
+      margin:0 0 8px;
+      color:#ff1387;
+      font-size:24px;
+      line-height:1;
+      letter-spacing:-.04em;
+    }
+    .signatureWrap p{
+      margin:0 0 12px;
+      color:#544d59;
+      font-weight:800;
+      line-height:1.32;
+    }
+    .signatureCanvasWrap{
+      background:#fff;
+      border-radius:20px;
+      padding:10px;
+      border:1px dashed rgba(255,19,135,.28);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .signatureCanvas{
+      width:100%;
+      height:180px;
+      display:block;
+      background:linear-gradient(180deg, #fff, #fffafc);
+      border-radius:16px;
+      touch-action:none;
+      cursor:crosshair;
+    }
+    .signatureActions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .signatureStatus{
+      margin-top:10px;
+      font-size:13px;
+      font-weight:900;
+      color:#6b6370;
+    }
+    .signaturePreview{
+      display:none;
+      margin-top:14px;
+      background:#fff;
+      border-radius:18px;
+      padding:14px;
+      box-shadow:0 10px 18px rgba(82,45,95,.08);
+    }
+    .signaturePreview.show{display:block;animation:pop .22s ease-out}
+    .signaturePreview img{
+      max-width:100%;
+      max-height:110px;
+      display:block;
+      margin:0 auto 10px;
+      object-fit:contain;
+    }
+    .signatureSeal{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 14px;
+      border:3px solid #ff1387;
+      border-radius:999px;
+      color:#ff1387;
+      font-weight:950;
+      transform:rotate(-2deg);
+      background:rgba(255,255,255,.82);
+      box-shadow:0 10px 20px rgba(255,19,135,.1);
+    }
+    .kissScene{display:none;
+
+      margin-top:14px;
+      background:linear-gradient(135deg,#fff5fb,#fff);
+      border:1px solid rgba(255,255,255,.92);
+      border-radius:22px;
+      padding:18px;
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+    }
+    .kissScene.show{display:block;animation:pop .25s ease-out}
+    .kissSceneTitle{
+      font-size:14px;
+      color:#ff1387;
+      font-weight:950;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:8px;
+    }
+    .kissStage{
+      position:relative;
+      height:130px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      gap:14px;
+    }
+    .kissChar{
+      font-size:52px;
+      line-height:1;
+      filter:drop-shadow(0 10px 12px rgba(110,35,95,.12));
+      animation:kissBounce 2s ease-in-out infinite;
+    }
+    .kissChar.left{animation-delay:.1s}
+    .kissChar.right{animation-delay:.35s}
+    .kissHeart{
+      position:absolute;
+      left:50%;
+      top:18px;
+      transform:translateX(-50%);
+      font-size:34px;
+      animation:kissHeartPulse 1.35s ease-in-out infinite;
+    }
+    .kissSpark{
+      position:absolute;
+      font-size:18px;
+      color:#ff4aa7;
+      animation:kissSparkle 1.8s ease-in-out infinite;
+    }
+    .kissSpark.ks1{left:24%;top:16px}
+    .kissSpark.ks2{right:24%;top:22px;animation-delay:.5s}
+    .kissSpark.ks3{left:36%;top:64px;animation-delay:1s}
+    .kissSpark.ks4{right:36%;top:60px;animation-delay:1.4s}
+    .kissSceneText{
+      color:#534c58;
+      font-weight:850;
+      line-height:1.34;
+      margin-top:6px;
+    }
+    @keyframes kissBounce{
+      0%,100%{transform:translateY(0) scale(1)}
+      50%{transform:translateY(-7px) scale(1.04)}
+    }
+    @keyframes kissHeartPulse{
+      0%,100%{transform:translateX(-50%) scale(.8); opacity:.6}
+      50%{transform:translateX(-50%) scale(1.16); opacity:1}
+    }
+    @keyframes kissSparkle{
+      0%,100%{opacity:.25; transform:scale(.7) rotate(0)}
+      50%{opacity:1; transform:scale(1.2) rotate(18deg)}
+    }
+
+
+    .kissGifCard{
+      margin-top:14px;
+      background:linear-gradient(135deg,#fff5fb,#fff);
+      border:1px solid rgba(255,255,255,.92);
+      border-radius:22px;
+      padding:16px;
+      text-align:center;
+      box-shadow:0 10px 20px rgba(82,45,95,.08);
+    }
+    .kissGifTitle{
+      font-size:14px;
+      color:#ff1387;
+      font-weight:950;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:10px;
+    }
+    .kissGifFrame{
+      background:#fff;
+      border-radius:18px;
+      padding:10px;
+      box-shadow:0 10px 18px rgba(82,45,95,.08);
+    }
+    .kissGifFrame img{
+      width:100%;
+      max-width:320px;
+      border-radius:14px;
+      display:block;
+      margin:0 auto;
+      object-fit:cover;
+      box-shadow:0 8px 16px rgba(82,45,95,.10);
+    }
+    .kissGifText{
+      color:#534c58;
+      font-weight:850;
+      line-height:1.34;
+      margin-top:10px;
+    }
+
+
+    .wrap{
+      position:relative;
+      z-index:2;
+    }
+    .premiumBackdrop{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .premiumOrb,
+    .premiumGlass,
+    .premiumHeart,
+    .premiumSpark{
+      position:absolute;
+    }
+    .premiumOrb{
+      border-radius:50%;
+      filter:blur(40px);
+      opacity:.34;
+      animation:premiumFloat 16s ease-in-out infinite;
+    }
+    .premiumOrb.po1{
+      width:360px;height:360px;left:-70px;top:8%;
+      background:radial-gradient(circle, rgba(255,105,180,.42), rgba(255,105,180,.10), transparent 68%);
+    }
+    .premiumOrb.po2{
+      width:300px;height:300px;right:-60px;top:24%;
+      background:radial-gradient(circle, rgba(143,92,255,.36), rgba(143,92,255,.10), transparent 70%);
+      animation-delay:2.8s;
+    }
+    .premiumOrb.po3{
+      width:260px;height:260px;left:16%;bottom:3%;
+      background:radial-gradient(circle, rgba(255,163,214,.34), rgba(255,163,214,.08), transparent 72%);
+      animation-delay:5.6s;
+    }
+    .premiumOrb.po4{
+      width:280px;height:280px;right:18%;bottom:10%;
+      background:radial-gradient(circle, rgba(255,225,120,.22), rgba(255,225,120,.06), transparent 72%);
+      animation-delay:8.2s;
+    }
+    .premiumGlass{
+      border:1px solid rgba(255,255,255,.40);
+      background:linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.26);
+      backdrop-filter:blur(6px);
+      opacity:.55;
+      animation:premiumDrift 18s ease-in-out infinite;
+    }
+    .premiumGlass.pg1{
+      width:150px;height:150px;left:5%;top:44%;
+      border-radius:34px;transform:rotate(16deg);
+    }
+    .premiumGlass.pg2{
+      width:118px;height:118px;right:6%;top:62%;
+      border-radius:28px;transform:rotate(-12deg);
+      animation-delay:4s;
+    }
+    .premiumGlass.pg3{
+      width:136px;height:136px;left:72%;top:8%;
+      border-radius:30px;transform:rotate(11deg);
+      animation-delay:8s;
+    }
+    .premiumHeart{
+      color:rgba(255,72,160,.18);
+      text-shadow:0 0 18px rgba(255,255,255,.56);
+      font-weight:900;
+      animation:premiumTwinkle 3.6s ease-in-out infinite;
+    }
+    .premiumHeart.ph1{left:8%;top:24%;font-size:52px}
+    .premiumHeart.ph2{right:12%;top:16%;font-size:40px;animation-delay:.8s}
+    .premiumHeart.ph3{left:14%;bottom:15%;font-size:46px;animation-delay:1.4s}
+    .premiumHeart.ph4{right:16%;bottom:18%;font-size:58px;animation-delay:2.2s}
+    .premiumHeart.ph5{left:48%;top:7%;font-size:34px;animation-delay:2.8s}
+    .premiumSpark{
+      color:rgba(255,19,135,.28);
+      text-shadow:0 0 12px rgba(255,255,255,.94);
+      font-weight:900;
+      animation:premiumTwinkle 2.8s ease-in-out infinite;
+    }
+    .premiumSpark.ps1{left:4%;top:8%;font-size:20px}
+    .premiumSpark.ps2{right:9%;top:34%;font-size:22px;animation-delay:.6s}
+    .premiumSpark.ps3{left:40%;top:12%;font-size:18px;animation-delay:1.2s}
+    .premiumSpark.ps4{left:68%;bottom:11%;font-size:24px;animation-delay:1.8s}
+    .premiumSpark.ps5{right:28%;bottom:26%;font-size:17px;animation-delay:2.2s}
+    @keyframes premiumFloat{
+      0%,100%{transform:translateY(0) translateX(0) scale(1)}
+      50%{transform:translateY(-26px) translateX(18px) scale(1.07)}
+    }
+    @keyframes premiumDrift{
+      0%,100%{transform:translateY(0) rotate(16deg)}
+      50%{transform:translateY(-18px) rotate(10deg)}
+    }
+    @keyframes premiumTwinkle{
+      0%,100%{opacity:.20;transform:scale(.86) rotate(0deg)}
+      50%{opacity:.92;transform:scale(1.16) rotate(14deg)}
+    }
+    header{
+      background:linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,255,255,.66));
+      box-shadow:0 18px 42px rgba(71, 48, 80, .12);
+    }
+    .hero{
+      position:relative;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:18px 10% auto 10%;
+      height:220px;
+      border-radius:40px;
+      background:radial-gradient(circle at center, rgba(255,255,255,.38), transparent 72%);
+      filter:blur(20px);
+      z-index:0;
+      pointer-events:none;
+    }
+    .hero > *{
+      position:relative;
+      z-index:1;
+    }
+    .phone{
+      background:
+        radial-gradient(circle at 20% 14%, rgba(255,255,255,.30), transparent 30%),
+        radial-gradient(circle at 80% 76%, rgba(255,255,255,.26), transparent 24%),
+        linear-gradient(160deg,#ffc5e6,#f2e6ff 62%,#ffdff2);
+      box-shadow:0 34px 80px rgba(35,28,40,.30);
+    }
+    .panel,
+    .panel::marker{content:""}
+    .panel::after,
+    .progressShell::after,
+    .scoreBoard::after,
+    .certificate::after,
+    .signatureWrap::after,
+    .rewardCard::after,
+    .desireCard::after,
+    .sliderCard::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.18) 38%, transparent 56%);
+      transform:translateX(-120%);
+      animation:premiumShine 8s linear infinite;
+      opacity:.65;
+    }
+    .panel{
+      background:linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,255,255,.72));
+      box-shadow:0 24px 56px rgba(83,53,94,.14);
+    }
+    .option{
+      background:linear-gradient(135deg, rgba(255,255,255,.84), rgba(255,248,252,.88));
+      box-shadow:0 14px 28px rgba(89,54,95,.09);
+    }
+    .option.selected{
+      box-shadow:0 18px 40px rgba(255,19,135,.18);
+    }
+    .summary,
+    .certificate,
+    .signatureWrap,
+    .rewardCard{
+      box-shadow:0 20px 44px rgba(83,53,94,.12);
+    }
+    .lead{
+      text-shadow:0 1px 0 rgba(255,255,255,.65);
+    }
+    @keyframes premiumShine{
+      0%{transform:translateX(-120%)}
+      100%{transform:translateX(140%)}
+    }
+    .logo{
+      text-shadow:0 2px 14px rgba(255,19,135,.18);
+    }
+    @media (max-width:980px){
+      .premiumGlass.pg1{left:-12px}
+      .premiumGlass.pg2{right:-10px}
+      .premiumHeart.ph1,.premiumHeart.ph4{font-size:40px}
+    }
+    @media (max-width:640px){
+      .premiumOrb.po1,.premiumOrb.po2{
+        width:240px;height:240px;
+      }
+      .premiumHeart{
+        font-size:30px !important;
+      }
+      .premiumGlass{
+        opacity:.38;
+      }
+    }
+
+    .sliderCard{
+      background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.82);border-radius:24px;
+      padding:24px;margin-top:18px;box-shadow:0 15px 34px rgba(82,45,95,.10);
+    }
+    .sliderValue{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+    .sliderValue span{
+      width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,var(--pink),var(--pink2));
+      color:white;display:grid;place-items:center;font-size:34px;font-weight:950;box-shadow:0 14px 30px rgba(255,19,135,.25);
+    }
+    .sliderValue b{font-size:clamp(24px,4vw,38px);letter-spacing:-.055em}
+    .range{width:100%;accent-color:var(--pink);height:34px;cursor:pointer}
+    .scaleLabels{display:flex;justify-content:space-between;gap:12px;color:#514b56;font-weight:950;margin-top:8px;text-align:center}
+    .scaleLabels small{font-size:12px;color:#746b78;font-weight:850}
+    .sliderText{font-size:17px;line-height:1.35;color:#514b56;font-weight:800;background:#fff;border-radius:18px;padding:14px 16px;margin:18px 0 0}
+
+    @media (max-width:860px){
+      .hero{grid-template-columns:1fr;padding-top:42px}
+      .phone{margin:18px auto 0;max-height:620px}
+      .grid{grid-template-columns:1fr}
+      header{padding:11px 13px}
+      .pill{font-size:12px;padding:9px 11px}
+    }
+  
+    @media (max-width: 760px){
+      .hero{
+        padding-top:26px !important;
+      }
+      header{
+        position:relative !important;
+        top:auto !important;
+      }
+    }
+
+  
+    .logoHidden{
+      visibility:hidden;
+      width:1px;
+      min-width:1px;
+      overflow:hidden;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="premiumBackdrop" aria-hidden="true">
+    <div class="premiumOrb po1"></div>
+    <div class="premiumOrb po2"></div>
+    <div class="premiumOrb po3"></div>
+    <div class="premiumOrb po4"></div>
+
+    <div class="premiumGlass pg1"></div>
+    <div class="premiumGlass pg2"></div>
+    <div class="premiumGlass pg3"></div>
+
+    <div class="premiumHeart ph1">♡</div>
+    <div class="premiumHeart ph2">♡</div>
+    <div class="premiumHeart ph3">♡</div>
+    <div class="premiumHeart ph4">♡</div>
+    <div class="premiumHeart ph5">♡</div>
+
+    <div class="premiumSpark ps1">✦</div>
+    <div class="premiumSpark ps2">✨</div>
+    <div class="premiumSpark ps3">✦</div>
+    <div class="premiumSpark ps4">✨</div>
+    <div class="premiumSpark ps5">✦</div>
+  </div>
+
+  <div class="bgSparkles" aria-hidden="true">
+    <span class="b1">✨</span>
+    <span class="b2">✦</span>
+    <span class="b3">✨</span>
+    <span class="b4">✦</span>
+    <span class="b5">✨</span>
+    <span class="b6">✦</span>
+  </div>
+
+  <div id="heartConfetti" class="heartConfetti" aria-hidden="true"></div>
+
+  <div id="secretOverlay" class="secretOverlay" aria-hidden="true">
+    <div class="secretCard">
+      <button class="popupClose" onclick="closeSecretPage()" aria-label="Schließen">×</button>
+      <div class="secretTop">
+        <img src="assets/image_01_76faf7021a2a.png" alt="Minnie Mouse">
+        <div>
+          <div class="secretEyebrow">Geheime Überraschungsseite</div>
+          <h2>Du hast Minnie neugierig gemacht 😈</h2>
+        </div>
+      </div>
+      <p class="secretLead">
+        Diese Seite wurde nur freigeschaltet, weil du Minnie oft genug angetippt hast.
+        Hier gibt es die versteckte Bonus-Option und ein kleines Extra-Kopfkino.
+      </p>
+      <div class="secretBox">
+        <div class="secretLabel">Geheime Date-Idee</div>
+        <div class="secretName">Cuckold-Date</div>
+        <p class="secretText">
+          Eine bewusst freche Fantasie-Option — natürlich nur dann spannend, wenn ihr beide genau auf diese Art von Spielerei wirklich Lust habt.
+        </p>
+      </div>
+      <div class="secretActions">
+        <button onclick="chooseSecretDate()">Geheime Option übernehmen 💗</button>
+        <button class="ghost" onclick="closeSecretPage()">Später vielleicht</button>
+      </div>
+      <div class="secretFine">Minnie-Kommentar: „Sehr verdächtig… aber kreativ.“</div>
+    </div>
+  </div>
+
+
+  <div id="minniePopup" class="minniePopup" aria-hidden="true">
+    <div class="minniePopupCard">
+      <button class="popupClose" onclick="closeMinniePopup()" aria-label="Schließen">×</button>
+      <img src="assets/image_02_510c2b0d98f3.png" alt="Minnie Mouse">
+      <h3>Mini ist sehr zufrieden 💗</h3>
+      <p>Diese Entscheidung wurde offiziell als süß, frech und richtig bewertet.</p>
+    </div>
+  </div>
+
+  <div class="minnieRain" aria-hidden="true">
+    <img class="mr1" src="assets/image_02_510c2b0d98f3.png" alt="">
+    <img class="mr2" src="assets/image_01_76faf7021a2a.png" alt="">
+    <img class="mr3" src="assets/image_02_510c2b0d98f3.png" alt="">
+    <img class="mr4" src="assets/image_01_76faf7021a2a.png" alt="">
+    <img class="mr5" src="assets/image_02_510c2b0d98f3.png" alt="">
+    <img class="mr6" src="assets/image_01_76faf7021a2a.png" alt="">
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="logo logoHidden" aria-hidden="true"></div>
+      <div class="pill">Einladung von Felix</div>
+    </header>
+
+    <aside class="minnieGuide" id="minnieGuide" aria-label="Minnie prüft das Date">
+      <div id="guideReaction" class="guideReaction">Minnie schaut zu 💗</div>
+      <div class="minnieFigureWrap">
+        <div class="minnieGlow"></div>
+        <div class="minnieSparkles" aria-hidden="true">
+          <span class="sp1">✦</span>
+          <span class="sp2">✨</span>
+          <span class="sp3">✦</span>
+          <span class="sp4">❇</span>
+          <span class="sp5">✨</span>
+        </div>
+        <img id="guideMinnie" class="guidePose pose-welcome" src="assets/image_01_76faf7021a2a.png" data-full="assets/image_01_76faf7021a2a.png" data-head="assets/image_02_510c2b0d98f3.png" alt="Minnie Mouse" onclick="tapMinnieGuide()">
+      </div>
+      <div class="guideBubble">
+        <b id="guideTitle">Minnie prüft mit</b>
+        <p id="guideText">Ich beobachte diese Date-Planung sehr genau.</p>
+      </div>
+    </aside>
+
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Du wurdest frech eingeladen</div>
+        <h1>Willst du ein Date mit mir planen?</h1>
+        <p class="lead">Du klickst dich durch: erst süß, dann frech, vielleicht gefährlich. Am Ende bekommt Felix seinen offiziellen Date-Auftrag.</p>
+        <div class="ctaRow">
+          <button onclick="yesClick()">Igen 💗</button>
+          <button class="ghost" onclick="jumpWrong(this)">Talan 👀</button>
+        </div>
+        <div id="noBox" class="noBox">Unschuldig tun wurde registriert. Glaubwürdig: 12%. Niedlich: 94%.</div>
+      </div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="notch"></div>
+        <span class="miniHeart h1">♥</span><span class="miniHeart h2">♥</span><span class="miniHeart h3">♥</span><div class="></span></div></div>
+        <img class="minnieImg phoneMinnie" src="assets/image_01_76faf7021a2a.png" alt="">
+        <div class="inviteCard">
+          <div class="smallCaps">Du wurdest eingeladen</div>
+          <h2>Willst du mein Date sein?</h2>
+          <div class="mascot"><img class="mascotMinnie" src="assets/image_02_510c2b0d98f3.png" alt="Minnie Mouse"></div>
+          <button style="width:100%;margin-bottom:12px" onclick="yesClick()">Igen</button>
+          <button class="ghost" style="width:100%" onclick="jumpWrong(this)">Talan</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="flow">
+      <section class="panel active" id="introPanel">
+        <img class="bigMinnieCenter" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie left" src="assets/image_02_510c2b0d98f3.png" alt="">
+        <div class="stepTop">
+          <div>
+            <h2>Date</h2>
+          </div>
+          <div class="counter">Start</div>
+        </div>
+        <textarea id="personalNote">Ich will ein schönes und lustiges Date mit dir. Entweder eher brav oder eher böse – das entscheidest du. Und du darfst jetzt auch entscheiden, wie das Date ablaufen wird 😄</textarea>
+        <span class="tag">FSK18-Anspielungen, aber nur mit Humor und beiderseitigem Interesse.</span>
+        <div class="minnieBadge">💗 Minnie ist offiziell mit eingeladen.</div>
+        <div class="actions">
+          <span></span>
+          <button onclick="go(1)">Los geht’s →</button>
+        </div>
+      </section>
+
+      <section class="panel" id="step1">
+        <img class="bigMinnieCenter" src="assets/image_02_510c2b0d98f3.png" alt="">
+        <img class="minnieImg panelMinnie" src="assets/image_02_510c2b0d98f3.png" alt="">
+        <img class="minnieImg panelMinnie left" src="assets/image_02_510c2b0d98f3.png" alt="">
+        <div class="stepTop">
+          <div>
+            <h2>Was klingt nach Date?</h2>
+            <p class="sub">Normale Dates. Mit optionalem Kopfkino.</p>
+          </div>
+          <div class="counter">1 / 5</div>
+        </div>
+        <div class="grid" data-group="date">
+          <div class="option" onclick="pick(this,'date','Essen gehen mit frechem Nachtisch-Kommentar')">
+            <img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt="">
+            <span class="emoji">🍝</span>
+            <b>Essen gehen</b>
+            <span>Erst normales Essen und dann Mumu als Nachspeise.</span>
+            <div class="sceneThumb">
+              <span>🪑</span><span class="small">🍽️</span><span>🧑</span><span class="tiny">💕</span><span>🧑</span><span class="small">🥂</span>
+            </div>
+          </div>
+
+          <div class="option" onclick="pick(this,'date','Kaffee, Eis und sehr verdächtiger Spaziergang')">
+            <img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt="">
+            <span class="emoji">☕</span>
+            <b>Kaffee/Eis + Spaziergang</b>
+            <span>Harmlos anfangen. Dann schauen, wie lange wir wirklich brav bleiben.</span>
+            <div class="sceneThumb">
+              <span>🧑</span><span class="small">☕</span><span class="tiny">🍦</span><span class="line"></span><span>🧑</span><span class="small">🚶</span>
+            </div>
+          </div>
+
+          <div class="option" onclick="pick(this,'date','Darts, Arcade oder Minigolf mit Wetteinsatz')">
+            <img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt="">
+            <span class="emoji">🎯</span>
+            <b>Darts / Arcade / Minigolf</b>
+            <span>Der Verlierer schuldet dem Gewinner eine freche Aufgabe.</span>
+            <div class="sceneThumb">
+              <span>🧍</span><span class="small">🎯</span><span class="dot"></span><span class="small">⛳</span><span class="dot"></span><span>🧍</span>
+            </div>
+          </div>
+
+          <div class="option" onclick="pick(this,'date','Kino oder Filmabend mit gefährlich wenig Abstand')">
+            <img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt="">
+            <span class="emoji">🎬</span>
+            <b>Kino / Filmabend</b>
+            <span>Film aussuchen, Snacks vorbereiten, Abstand zufällig vergessen.</span>
+            <div class="sceneThumb">
+              <span>🛋️</span><span>🧑</span><span class="tiny">🍿</span><span>🧑</span><span class="small">🎞️</span>
+            </div>
+          </div>
+
+          <div class="option" onclick="pick(this,'date','Überraschungsdate mit Felix-Verantwortung')">
+            <img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt="">
+            <span class="emoji">🎁</span>
+            <b>Überraschungsdate</b>
+            <span>Du sagst ja. Ich plane. Du darfst mich danach loben oder bestrafen.</span>
+            <div class="sceneThumb">
+              <span>🧑</span><span class="small">❓</span><span class="tiny">✨</span><span class="small">🎁</span><span class="tiny">✨</span><span>🧑</span>
+            </div>
+          </div>
+
+          <div class="option" onclick="pick(this,'date','Du bestimmst und Felix muss gehorchen')">
+            <img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt="">
+            <span class="emoji">👑</span>
+            <b>Du bestimmst</b>
+            <span>Gefährliche Option. Ich akzeptiere, dass du dann kurz zu viel Macht hast.</span>
+            <div class="sceneThumb">
+              <span class="small">👑</span><span>🧍</span><span class="tiny">➡️</span><span>🧎</span><span class="small">💗</span>
+            </div>
+          </div>
+        
+          <div class="option secretOption" id="secretDateOption" onclick="pick(this,'date','Cuckold-Date')">
+            <img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt="">
+            <span class="emoji">😈</span>
+            <b>Cuckold-Date</b>
+            <span>Geheime Option. Nur wenn ihr beide auf genau so ein freches Kopfkino Lust habt.</span>
+            <div class="sceneThumb">
+              <span>🧑</span><span class="small">👀</span><span class="tiny">💭</span><span class="small">💕</span><span>🧑</span>
+            </div>
+          </div>
+</div>
+        <div class="actions">
+          <button class="ghost" onclick="go(0)">← Zurück</button>
+          <button onclick="nextRequired('date',2)">Weiter →</button>
+        </div>
+      </section>
+
+      <section class="panel" id="step2">
+        <img class="bigMinnieCenter" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie left" src="assets/image_02_510c2b0d98f3.png" alt="">
+        <div class="stepTop">
+          <div>
+            <h2>Wie brav sind wir an dem Tag?</h2>
+            <p class="sub">Schieberegler von 1 bis 10. Von harmlos bis sehr böse.</p>
+          </div>
+          <div class="counter">2 / 5</div>
+        </div>
+
+        <div class="sliderCard">
+          <div class="sliderValue">
+            <span id="spiceNumber">5</span>
+            <b id="spiceTitle">leicht gefährlich</b>
+          </div>
+
+          <input id="spiceSlider" class="range" type="range" min="1" max="10" value="5" oninput="setSpice(this.value)" />
+
+          <div class="scaleLabels">
+            <span>1<br><small>brav</small></span>
+            <span>5<br><small>nicht ganz unschuldig</small></span>
+            <span>10<br><small>du bist sehr böse</small></span>
+          </div>
+
+          <p class="sliderText" id="spiceText">Wir versuchen brav zu wirken, aber die Gedanken sind schon verdächtig.</p>
+        </div>
+
+        <div class="actions">
+          <button class="ghost" onclick="go(1)">← Zurück</button>
+          <button onclick="go(3)">Weiter →</button>
+        </div>
+      </section>
+
+      <section class="panel" id="step3">
+        <img class="bigMinnieCenter" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie left" src="assets/image_02_510c2b0d98f3.png" alt="">
+        <div class="stepTop">
+          <div>
+            <h2>Was soll Felix bei dir auslösen?</h2>
+            <p class="sub">Such aus, welchen Auftrag ich bei unserem Date erfüllen muss.</p>
+          </div>
+          <div class="counter">3 / 5</div>
+        </div>
+        <div class="grid" data-group="vibe">
+          <div class="option" onclick="pick(this,'vibe','Felix soll mich zum Lachen bringen')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">😂</span><b>Bring mich zum Lachen</b><span>Wenn ich nicht lachen muss, gibt es Punktabzug.</span></div>
+          <div class="option" onclick="pick(this,'vibe','Felix soll für Bauchkribbeln sorgen')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">🦋</span><b>Bauchkribbeln</b><span>Süß, nah und ein bisschen gefährlich.</span></div>
+          <div class="option" onclick="pick(this,'vibe','Felix darf mich frech ärgern')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">😈</span><b>Frech ärgern</b><span>Aber nur so, dass ich danach trotzdem grinsen muss.</span></div>
+          <div class="option" onclick="pick(this,'vibe','Felix soll mich nervös machen')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">🫦</span><b>Mach mich nervös</b><span>Nicht zu brav. Nicht zu plump. Genau richtig.</span></div>
+          <div class="option" onclick="pick(this,'vibe','Felix soll einfach unvergesslich sein')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">✨</span><b>Unvergesslich</b><span>Ein Date, über das ich danach noch nachdenken muss.</span></div>
+          <div class="option" onclick="pick(this,'vibe','alles zusammen')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">🔥</span><b>Alles zusammen</b><span>Lachen, Bauchkribbeln, Kopfkino. Viel Erfolg, Felix.</span></div>
+        </div>
+        <div class="actions">
+          <button class="ghost" onclick="go(2)">← Zurück</button>
+          <button onclick="nextRequired('vibe',4)">Weiter →</button>
+        </div>
+      </section>
+
+      <section class="panel" id="step4">
+        <img class="bigMinnieCenter" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie left" src="assets/image_02_510c2b0d98f3.png" alt="">
+        <div class="stepTop">
+          <div>
+            <h2>Wann ungefähr?</h2>
+            <p class="sub">Damit ich planen kann, wann ich nervös werden muss.</p>
+          </div>
+          <div class="counter">4 / 5</div>
+        </div>
+        <div class="grid" data-group="time">
+          <div class="option" onclick="pick(this,'time','unter der Woche')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">"📅</span><b>Unter der Woche</b><span>Nach Arbeit. Kurzes Date, lange Gedanken danach.</span></div>
+          <div class="option" onclick="pick(this,'time','am Wochenende')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">"🌤️</span><b>Wochenende</b><span>Mehr Zeit. Mehr Möglichkeiten. Mehr Gefahr.</span></div>
+          <div class="option" onclick="pick(this,'time','spontan')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">"⚡</span><b>Spontan</b><span>Wenn die Stimmung passt, wird nicht unnötig diskutiert.</span></div>
+          <div class="option" onclick="pick(this,'time','du schlägst etwas vor')"><img class="choiceMinnie" src="assets/image_02_510c2b0d98f3.png" alt=""><span class="emoji">"✍️</span><b>Du schlägst was vor</b><span>Du sagst wann. Ich versuche, brav zu erscheinen.</span></div>
+        </div>
+        <div class="actions">
+          <button class="ghost" onclick="go(3)">← Zurück</button>
+          <button onclick="nextRequired('time',5)">Weiter →</button>
+        </div>
+      </section>
+
+
+      <section class="panel" id="step5">
+        <img class="bigMinnieCenter" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie left" src="assets/image_02_510c2b0d98f3.png" alt="">
+        <div class="stepTop">
+          <div>
+            <h2>Wie sehr willst du das Date?</h2>
+            <p class="sub">Mini-Spiel zum Schluss. Nicht lügen, Minnie sieht alles.</p>
+          </div>
+          <div class="counter">5 / 5</div>
+        </div>
+
+        <div class="desireCard">
+          <div class="desireValue">
+            <span id="desireNumber">7</span>
+            <b id="desireTitle">ich freue mich schon</b>
+          </div>
+
+          <input id="desireSlider" class="range" type="range" min="1" max="10" value="7" oninput="setDesire(this.value)" />
+
+          <div class="scaleLabels">
+            <span>1<br><small>ich tue nur so</small></span>
+            <span>5<br><small>vielleicht bisschen</small></span>
+            <span>10<br><small>okay, ich freue mich</small></span>
+          </div>
+
+          <p class="desireText" id="desireText">Du versuchst cool zu bleiben, aber ganz klappt es nicht.</p>
+        </div>
+
+        <div class="actions">
+          <button class="ghost" onclick="go(4)">← Zurück</button>
+          <button onclick="finish()">Date offiziell genehmigen 💌</button>
+        </div>
+      </section>
+
+      <section class="panel" id="final">
+        <img class="bigMinnieCenter" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie" src="assets/image_01_76faf7021a2a.png" alt="">
+        <img class="minnieImg panelMinnie left" src="assets/image_02_510c2b0d98f3.png" alt="">
+        <div class="stepTop">
+          <div>
+            <h2>Dein offizielles Date-Zertifikat</h2>
+            <p class="sub">Minnie hat geprüft. Felix muss liefern. Offiziell, verspielt und mit Premium-Finish.</p>
+          </div>
+          <div class="counter">Fertig</div>
+        </div>
+        <div class="summary" id="summary"></div>
+        <div class="actions">
+          <button class="ghost" onclick="copySummary()">Text kopieren</button>
+          <a class="button" id="waBtn" href="#" target="_blank" rel="noopener">Per WhatsApp senden</a>
+          <button class="danger" onclick="resetAll()">Neu auswählen</button>
+        </div>
+        <p class="fineprint">Wichtig: Frech heißt nicht respektlos. Alles nur mit Humor, Interesse und klaren Grenzen.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Auswahl gespeichert</div>
+
+<script>
+const state = { spice: "5/10 – nicht ganz unschuldig", desire: "7/10 – ich freue mich schon", secretUnlocked: false };
+const panels = ["introPanel","step1","step2","step3","step4","step5","final"];
+
+function startFlow(){ document.getElementById("flow").scrollIntoView({behavior:"smooth", block:"start"}); }
+
+const MINNIE_POSES = {
+  welcome: {src: "assets/image_01_76faf7021a2a.png", cls: "pose-welcome"},
+  happy: {src: "assets/image_01_76faf7021a2a.png", cls: "pose-happy"},
+  thinking: {src: "assets/image_02_510c2b0d98f3.png", cls: "pose-thinking"},
+  point: {src: "assets/image_01_76faf7021a2a.png", cls: "pose-point"},
+  skeptical: {src: "assets/image_02_510c2b0d98f3.png", cls: "pose-skeptical"},
+  shocked: {src: "assets/image_01_76faf7021a2a.png", cls: "pose-shocked"},
+  secret: {src: "assets/image_02_510c2b0d98f3.png", cls: "pose-secret"},
+  approve: {src: "assets/image_01_76faf7021a2a.png", cls: "pose-approve"}
+};
+let minnieTapCount = 0;
+
+function setGuidePose(name){
+  const img = document.getElementById("guideMinnie");
+  const title = document.getElementById("guideTitle");
+  if(!img) return;
+  const pose = MINNIE_POSES[name] || MINNIE_POSES.welcome;
+  img.src = pose.src;
+  img.className = "guidePose " + pose.cls;
+  if(title){
+    const titles = {
+      welcome: "Minnie begrüßt dich",
+      happy: "Minnie ist begeistert",
+      thinking: "Minnie denkt nach",
+      point: "Minnie kontrolliert",
+      skeptical: "Minnie schaut skeptisch",
+      shocked: "Minnie ist schockiert",
+      secret: "Minnie hat ein Geheimnis",
+      approve: "Minnie genehmigt"
+    };
+    title.textContent = titles[name] || "Minnie prüft mit";
+  }
+}
+
+function showGuideReaction(msg){
+  const box = document.getElementById("guideReaction");
+  if(!box) return;
+  box.textContent = msg;
+  box.classList.add("show");
+  clearTimeout(window.__guideReactionTimer);
+  window.__guideReactionTimer = setTimeout(()=>box.classList.remove("show"), 1700);
+}
+
+function currentPanelIndex(){
+  return panels.findIndex(id => document.getElementById(id).classList.contains("active"));
+}
+
+function tapMinnieGuide(){
+  minnieTapCount++;
+  if(!state.secretUnlocked && minnieTapCount >= 4){
+    state.secretUnlocked = true;
+    const secret = document.getElementById("secretDateOption");
+    if(secret) secret.classList.add("show");
+    setGuidePose("secret");
+    showGuideReaction("Geheime Überraschung freigeschaltet 😈");
+    toast("Geheime Seite freigeschaltet");
+    launchHearts();
+    openSecretPage();
+    updateGuide(currentPanelIndex());
+    updateScore();
+    return;
+  }
+  if(state.secretUnlocked && minnieTapCount > 4){
+    setGuidePose("secret");
+    showGuideReaction("Die geheime Seite ist schon offen 😄");
+    openSecretPage();
+    return;
+  }
+  const taps = [
+    "Minnie kontrolliert ganz genau 👀",
+    "Nicht schummeln, ich sehe alles.",
+    "Noch ein Tipp… da versteckt sich etwas.",
+    "Fast geschafft 😄"
+  ];
+  setGuidePose("thinking");
+  showGuideReaction(taps[Math.min(minnieTapCount-1, taps.length-1)]);
+}
+
+function openSecretPage(){
+  const overlay = document.getElementById("secretOverlay");
+  if(!overlay) return;
+  overlay.classList.add("show");
+  overlay.setAttribute("aria-hidden","false");
+}
+
+function closeSecretPage(){
+  const overlay = document.getElementById("secretOverlay");
+  if(!overlay) return;
+  overlay.classList.remove("show");
+  overlay.setAttribute("aria-hidden","true");
+}
+
+function chooseSecretDate(){
+  state.date = "Cuckold-Date";
+  const secret = document.getElementById("secretDateOption");
+  if(secret){
+    secret.classList.add("show");
+    document.querySelectorAll('[data-group="date"] .option').forEach(o=>o.classList.remove("selected"));
+    secret.classList.add("selected");
+  }
+  closeSecretPage();
+  setGuidePose("secret");
+  showGuideReaction("Geheime Option übernommen 😈");
+  toast("Cuckold-Date wurde ausgewählt");
+  updateScore();
+}
+
+function revealReward(){
+  const box = document.getElementById("rewardReveal");
+  if(!box) return;
+  box.classList.add("show");
+  launchHearts();
+  setGuidePose("approve");
+  showGuideReaction("Belohnung geöffnet 💗");
+  const kiss = document.getElementById("kissScene");
+  if(kiss) kiss.classList.add("show");
+}
+
+
+let wrongClicks = 0;
+
+function yesClick(){
+  launchHearts();
+  showMinniePopup();
+  setTimeout(startFlow, 650);
+}
+
+function launchHearts(){
+  const box = document.getElementById("heartConfetti");
+  if(!box) return;
+  const pieces = ["💗","💕","💖","💘","🌸","✨"];
+  for(let i=0;i<34;i++){
+    const s = document.createElement("span");
+    s.textContent = pieces[Math.floor(Math.random()*pieces.length)];
+    s.style.left = Math.random()*100 + "vw";
+    s.style.animationDelay = (Math.random()*0.28) + "s";
+    s.style.fontSize = (18 + Math.random()*18) + "px";
+    s.style.transform = `rotate(${Math.random()*40-20}deg)`;
+    box.appendChild(s);
+    setTimeout(()=>s.remove(), 2100);
+  }
+}
+
+function showMinniePopup(){
+  const p = document.getElementById("minniePopup");
+  if(!p) return;
+  p.classList.add("show");
+  p.setAttribute("aria-hidden","false");
+  clearTimeout(window.__minniePopupTimer);
+  window.__minniePopupTimer = setTimeout(closeMinniePopup, 1450);
+}
+
+function closeMinniePopup(){
+  const p = document.getElementById("minniePopup");
+  if(!p) return;
+  p.classList.remove("show");
+  p.setAttribute("aria-hidden","true");
+}
+
+function jumpWrong(el){
+  wrongClicks++;
+
+  const rect = el.getBoundingClientRect();
+  if(!el.classList.contains("jumpMode")){
+    el.classList.add("jumpMode");
+    el.style.left = rect.left + "px";
+    el.style.top = rect.top + "px";
+    el.style.width = rect.width + "px";
+  }
+
+  const maxX = Math.max(12, window.innerWidth - rect.width - 12);
+  const maxY = Math.max(88, window.innerHeight - rect.height - 18);
+  const x = 12 + Math.random() * (maxX - 12);
+  const y = 88 + Math.random() * (maxY - 88);
+
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+
+  if(wrongClicks >= 3){
+    showWrongHint("Du kannst weglaufen, aber nicht vor dem Date, kincsem 😄");
+  } else {
+    showWrongHint("Falsche Antwort 😄");
+  }
+}
+
+function showWrongHint(msg){
+  let hint = document.getElementById("wrongHint");
+  if(!hint){
+    hint = document.createElement("div");
+    hint.id = "wrongHint";
+    hint.className = "wrongHint";
+    document.body.appendChild(hint);
+  }
+  hint.textContent = msg;
+  hint.classList.add("show");
+  clearTimeout(window.__wrongHintTimer);
+  window.__wrongHintTimer = setTimeout(()=>hint.classList.remove("show"), 1800);
+}
+
+
+
+
+
+function setSpice(value){
+  const v = Number(value);
+  const number = document.getElementById("spiceNumber");
+  const title = document.getElementById("spiceTitle");
+  const text = document.getElementById("spiceText");
+  let label = "";
+  let desc = "";
+
+  if(v <= 2){
+    label = "brav";
+    desc = "Heute sind wir Engel. Angeblich.";
+  } else if(v <= 5){
+    label = "nicht ganz unschuldig";
+    desc = "Noch brav genug, um es abzustreiten.";
+  } else if(v <= 8){
+    label = "sehr frech";
+    desc = "Jetzt wird’s kritisch für Felix.";
+  } else {
+    label = "du bist sehr böse";
+    desc = "Felix sollte sich mental vorbereiten.";
+  }
+
+  number.textContent = v;
+  title.textContent = label;
+  text.textContent = desc;
+  state.spice = `${v}/10 – ${label}`;
+  if(v >= 9){ setGuidePose("shocked"); showGuideReaction("Minnie ist schockiert… aber nicht enttäuscht."); }
+  else if(v >= 6){ setGuidePose("skeptical"); showGuideReaction("Jetzt wird’s kritisch für Felix."); }
+  else { setGuidePose("thinking"); showGuideReaction("Noch brav genug, um es abzustreiten."); }
+  updateGuide(2);
+  updateScore();
+}
+
+function setDesire(value){
+  const v = Number(value);
+  const number = document.getElementById("desireNumber");
+  const title = document.getElementById("desireTitle");
+  const text = document.getElementById("desireText");
+  if(!number || !title || !text) return;
+
+  let label = "";
+  let desc = "";
+
+  if(v <= 2){
+    label = "ich tue nur so";
+    desc = "Minnie glaubt dir das nicht ganz. Aber okay.";
+  } else if(v <= 4){
+    label = "ein bisschen neugierig";
+    desc = "Noch vorsichtig, aber die Tür ist offen.";
+  } else if(v <= 6){
+    label = "vielleicht mehr als ich zugebe";
+    desc = "Du spielst cool. Minnie sieht trotzdem alles.";
+  } else if(v <= 8){
+    label = "ich freue mich schon";
+    desc = "Du versuchst cool zu bleiben, aber ganz klappt es nicht.";
+  } else {
+    label = "erwischt";
+    desc = "Okay, du willst dieses Date. Minnie hat es protokolliert.";
+  }
+
+  number.textContent = v;
+  title.textContent = label;
+  text.textContent = desc;
+  state.desire = `${v}/10 – ${label}`;
+  if(v >= 9){ setGuidePose("happy"); showGuideReaction("Erwischt 😄 Minnie hat es protokolliert."); }
+  else { setGuidePose("thinking"); showGuideReaction("Minnie notiert dein Wunsch-Level."); }
+  updateGuide(5);
+  updateScore();
+}
+
+function updateProgress(idx){}
+
+function updateGuide(idx){
+  const text = document.getElementById("guideText");
+  if(!text) return;
+  const spice = state.spice || "5/10";
+  const desire = state.desire || "7/10";
+
+  let pose = "welcome";
+  const messages = [
+    "Ich beobachte diese Date-Planung sehr genau.",
+    state.secretUnlocked
+      ? "Du hast sogar die geheime Überraschungsseite freigeschaltet."
+      : "Die Date-Idee muss süß sein, aber nicht langweilig.",
+    `Brav/Böse-Level erkannt: ${spice}. Felix sollte aufmerksam bleiben.`,
+    "Ein gutes Date braucht Lachen, Bauchkribbeln oder beides.",
+    "Zeitpunkt ausgewählt? Sehr gut. Jetzt gibt es keine Ausrede mehr.",
+    `Date-Wunsch-Level: ${desire}. Das wurde sorgfältig protokolliert.`,
+    "Zertifikat erstellt. Felix muss jetzt liefern."
+  ];
+
+  if(idx === 0) pose = "welcome";
+  else if(idx === 1) pose = state.secretUnlocked ? "secret" : "point";
+  else if(idx === 2){
+    const spiceNum = Number((state.spice || "5").split("/")[0]) || 5;
+    pose = spiceNum >= 9 ? "shocked" : spiceNum >= 6 ? "skeptical" : "thinking";
+  }
+  else if(idx === 3) pose = "happy";
+  else if(idx === 4) pose = "point";
+  else if(idx === 5){
+    const desireNum = Number((state.desire || "7").split("/")[0]) || 7;
+    pose = desireNum >= 9 ? "happy" : "thinking";
+  }
+  else if(idx === 6) pose = "approve";
+
+  setGuidePose(pose);
+  text.textContent = messages[idx] || messages[0];
+}
+
+function updateScore(){}
+
+function showPickComment(group, value){
+  let msg = "Gespeichert: " + value;
+  let minnieMsg = "Minnie hat es notiert.";
+
+  if(group === "date"){
+    if(value.includes("Essen")){
+      msg = "Felix notiert: Hunger + Hintergedanken.";
+      minnieMsg = "Interessante Wahl… der Nachtisch wird kritisch geprüft.";
+      setGuidePose("happy");
+    }
+    else if(value.includes("Kaffee")){
+      msg = "Harmlos anfangen. Angeblich.";
+      minnieMsg = "Sieht unschuldig aus. Minnie glaubt das nur halb.";
+      setGuidePose("thinking");
+    }
+    else if(value.includes("Darts")){
+      msg = "Wetteinsatz erkannt. Das kann gefährlich werden.";
+      minnieMsg = "Spiel, Spannung und wahrscheinlich freche Aufgaben.";
+      setGuidePose("point");
+    }
+    else if(value.includes("Kino")){
+      msg = "Abstand halten wurde aus technischen Gründen deaktiviert.";
+      minnieMsg = "Minnie prüft den Sicherheitsabstand… und findet ihn verdächtig klein.";
+      setGuidePose("skeptical");
+    }
+    else if(value.includes("Überraschungsdate")){
+      msg = "Minnie mag Überraschungen. Felix hat Druck.";
+      minnieMsg = "Überraschungen sind erlaubt. Enttäuschungen nicht.";
+      setGuidePose("happy");
+    }
+    else if(value.includes("Du bestimmst")){
+      msg = "Warnung: Sie hat Macht bekommen.";
+      minnieMsg = "Achtung. Sie hat jetzt offiziell Macht.";
+      setGuidePose("point");
+    }
+    else if(value.includes("Cuckold-Date")){
+      msg = "Geheime Fantasie ausgewählt.";
+      minnieMsg = "Geheime Option bestätigt. Natürlich nur, wenn ihr beide drauf Lust habt.";
+      setGuidePose("secret");
+    }
+  }
+
+  if(group === "vibe"){
+    if(value.includes("Lachen")){
+      msg = "Minnie fordert: Bring sie zum Lachen, Felix.";
+      minnieMsg = "Sehr gut. Humor ist Pflicht.";
+      setGuidePose("happy");
+    }
+    else if(value.includes("Bauchkribbeln")){
+      msg = "Bauchkribbeln wurde offiziell beantragt.";
+      minnieMsg = "Bauchkribbeln genehmigt 💗";
+      setGuidePose("happy");
+    }
+    else if(value.includes("ärgern")){
+      msg = "Neckerei registriert.";
+      minnieMsg = "Frech ärgern? Minnie beobachtet das kritisch.";
+      setGuidePose("skeptical");
+    }
+    else if(value.includes("nervös")){
+      msg = "Felix-Nervosität steigt.";
+      minnieMsg = "Sehr verdächtig. Minnie mag das.";
+      setGuidePose("thinking");
+    }
+    else if(value.includes("Alles")){
+      msg = "Alles zusammen? Ambitioniert. Minnie schaut zu.";
+      minnieMsg = "Hohe Ansprüche. Felix sollte liefern.";
+      setGuidePose("point");
+    }
+  }
+
+  if(group === "time"){
+    msg = "Zeitpunkt gespeichert. Minnie akzeptiert keine Ausreden.";
+    minnieMsg = "Sehr gut. Jetzt gibt es keinen Rückzug mehr.";
+    setGuidePose("point");
+  }
+
+  toast(msg);
+  showGuideReaction(minnieMsg);
+  updateGuide(currentPanelIndex());
+}
+
+function showNo(){
+  const box = document.getElementById("noBox");
+  box.classList.add("show");
+  setTimeout(()=> box.scrollIntoView({behavior:"smooth", block:"center"}), 80);
+}
+function go(idx){
+  panels.forEach((id,i)=>document.getElementById(id).classList.toggle("active", i===idx));
+  updateProgress(idx);
+  updateGuide(idx);
+  updateScore();
+  document.getElementById("flow").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>t.classList.remove("show"), 1400);
+}
+function pick(el, group, value){
+  state[group] = value;
+  [...document.querySelectorAll('[data-group="'+group+'"] .option')].forEach(o=>o.classList.remove("selected"));
+  el.classList.add("selected");
+  showPickComment(group, value);
+  updateScore();
+}
+
+function nextRequired(key, nextIdx){
+  if(!state[key]){ toast("Erst eine Option auswählen 😄"); return; }
+  go(nextIdx);
+}
+function buildText(){
+  const note = document.getElementById("personalNote").value.trim();
+  return `${note}
+
+💗 OFFIZIELLE DATE-ERLAUBNIS 💗
+Hiermit wird Felix erlaubt, ein schönes, lustiges und eventuell gefährlich freches Date zu planen.
+
+• Date-Idee: ${state.date || "noch offen"}
+• Brav/Böse-Level: ${state.spice || "noch offen"}
+• Felix-Auftrag: ${state.vibe || "noch offen"}
+• Zeitpunkt: ${state.time || "noch offen"}
+• Date-Wunsch-Level: ${state.desire || "noch offen"}${(state.date || "").includes("Cuckold-Date") ? "\n• Geheimoption: freigeschaltet 😈" : ""}
+
+GENEHMIGT VON MINNIE 💗
+
+Antwort: Ja, ich nehme diese sehr seriöse und überhaupt nicht verdächtige Date-Einladung an 😄`;
+}
+
+function finish(){
+  if(!state.time){ toast("Erst eine Zeit-Option auswählen 😄"); return; }
+  if(!state.desire){ setDesire(7); }
+  const text = buildText();
+  const rewardText = state.secretUnlocked
+    ? "Bonus freigeschaltet: 1 geheimer Extra-Wunsch fürs Date + Zugang zur geheimen Überraschungsseite auf Experten-Level."
+    : "Belohnung freigeschaltet: 1 Extra-Wunsch fürs Date + 100 Minnie-Bonuspunkte.";
+  const certificate = `
+    <div class="certificate">
+      <div class="certificateTop">
+        <img src="${document.getElementById('guideMinnie')?.dataset.head || ''}" alt="Minnie Mouse">
+        <div class="certificateTitle">Offizielle Date-Erlaubnis</div>
+      </div>
+
+      <div class="certificateText">
+        Hiermit wird Felix erlaubt, ein schönes, lustiges und eventuell gefährlich freches Date zu planen.
+      </div>
+
+      <div class="certificateGrid">
+        <div class="certItem"><small>Date-Idee</small><b>${state.date || "noch offen"}</b></div>
+        <div class="certItem"><small>Brav/Böse-Level</small><b>${state.spice || "noch offen"}</b></div>
+        <div class="certItem"><small>Felix-Auftrag</small><b>${state.vibe || "noch offen"}</b></div>
+        <div class="certItem"><small>Zeitpunkt</small><b>${state.time || "noch offen"}</b></div>
+        <div class="certItem"><small>Date-Wunsch-Level</small><b>${state.desire || "noch offen"}</b></div>
+        <div class="certItem"><small>Minnie-Urteil</small><b>sehr zufrieden 💗</b></div>
+      </div>
+
+      <div class="stamp">GENEHMIGT VON MINNIE 💗</div>
+      <div class="stampImpact">DATE GENEHMIGT 💋</div>
+    </div>
+
+    <div class="signatureWrap">
+      <h3>Echte Unterschrift ✍️</h3>
+      <p>Hier kann sie direkt mit dem Finger oder der Maus unterschreiben.</p>
+      <div class="signatureCanvasWrap">
+        <canvas id="signatureCanvas" class="signatureCanvas"></canvas>
+      </div>
+      <div class="signatureActions">
+        <button class="ghost" onclick="clearSignature()">Unterschrift löschen</button>
+        <button onclick="saveSignature()">Unterschrift speichern 💗</button>
+      </div>
+      <div class="signatureStatus" id="signatureStatus">Noch nicht unterschrieben.</div>
+      <div class="signaturePreview" id="signaturePreview">
+        <img id="signatureImage" alt="Gespeicherte Unterschrift">
+        <div class="signatureSeal">OFFIZIELL UNTERSCHRIEBEN 💗</div>
+      </div>
+    </div>
+
+    <div class="rewardCard">
+      <h3>Kleine Belohnung freigeschaltet 🎁</h3>
+      <p>Glückwunsch. Du hast Felix offiziell ein Date erlaubt. Natürlich nicht ohne Bonus.</p>
+      <button class="ghost" onclick="revealReward()">Belohnung öffnen 💗</button>
+      <div class="rewardReveal" id="rewardReveal">
+        <strong>Deine Belohnung:</strong><br>${rewardText}<br><br>
+        Dazu gibt es noch: freche Sprüche, Bauchkribbeln-Potenzial und Minnie-Zufriedenheit auf Maximum.
+
+        <div class="kissScene" id="kissScene">
+          <div class="kissGifCard">
+            <div class="kissGifTitle">Bonus-GIF</div>
+            <div class="kissGifFrame">
+              <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzZ6aDU0NjVubG9kN2p1YTJ0azZuOHhudTJpZG9vaWxwZHVkYXBsYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7QgT2nxAYhXpSeWZtU/giphy.gif" alt="Minnie und Mickey küssen sich">
+            </div>
+            <div class="kissGifText">
+              Kleine Bonus-Szene als echtes GIF: Minnie küsst Mickey 💗
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  `;
+  document.getElementById("summary").innerHTML = certificate;
+  document.getElementById("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(text);
+  setGuidePose("approve");
+  showGuideReaction("Zertifikat erstellt. Felix muss jetzt liefern.");
+  go(6);
+  setTimeout(initSignaturePad, 80);
+}
+
+async function copySummary(){
+  const text = buildText();
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("Text kopiert");
+  }catch(e){
+    toast("Kopieren ging nicht automatisch");
+  }
+}
+function resetAll(){
+  for(const k of Object.keys(state)) delete state[k];
+  document.querySelectorAll(".option").forEach(o=>o.classList.remove("selected"));
+  const slider = document.getElementById("spiceSlider");
+  if(slider){ slider.value = 5; setSpice(5); }
+  go(0);
+}
+
+document.addEventListener("click", function(e){
+  createClickHeart(e.clientX, e.clientY);
+});
+
+function createClickHeart(x, y){
+  const hearts = ["💗","💕","💖","✨"];
+  const h = document.createElement("span");
+  h.className = "clickHeart";
+  h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  h.style.left = x + "px";
+  h.style.top = y + "px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(), 900);
+}
+
+
+let signaturePadReady = false;
+let signatureDrawing = false;
+let signatureMoved = false;
+let signatureCtx = null;
+let signatureCanvasEl = null;
+
+function initSignaturePad(){
+  signatureCanvasEl = document.getElementById("signatureCanvas");
+  if(!signatureCanvasEl) return;
+  const ratio = Math.max(window.devicePixelRatio || 1, 1);
+  const rect = signatureCanvasEl.getBoundingClientRect();
+  signatureCanvasEl.width = rect.width * ratio;
+  signatureCanvasEl.height = rect.height * ratio;
+  signatureCtx = signatureCanvasEl.getContext("2d");
+  signatureCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  signatureCtx.lineCap = "round";
+  signatureCtx.lineJoin = "round";
+  signatureCtx.lineWidth = 3;
+  signatureCtx.strokeStyle = "#3d3544";
+  signaturePadReady = true;
+  drawSignatureGuide();
+}
+
+function drawSignatureGuide(){
+  if(!signatureCtx || !signatureCanvasEl) return;
+  const w = signatureCanvasEl.getBoundingClientRect().width;
+  const h = signatureCanvasEl.getBoundingClientRect().height;
+  signatureCtx.clearRect(0, 0, w, h);
+  signatureCtx.save();
+  signatureCtx.strokeStyle = "rgba(255,19,135,.18)";
+  signatureCtx.lineWidth = 2;
+  signatureCtx.setLineDash([8,8]);
+  signatureCtx.beginPath();
+  signatureCtx.moveTo(16, h - 34);
+  signatureCtx.lineTo(w - 16, h - 34);
+  signatureCtx.stroke();
+  signatureCtx.restore();
+  signatureCtx.fillStyle = "rgba(117,108,121,.8)";
+  signatureCtx.font = "700 14px Inter, Arial, sans-serif";
+  signatureCtx.fillText("Hier unterschreiben", 18, h - 44);
+}
+
+function getSignaturePos(e){
+  const rect = signatureCanvasEl.getBoundingClientRect();
+  const point = e.touches ? e.touches[0] : e;
+  return {
+    x: point.clientX - rect.left,
+    y: point.clientY - rect.top
+  };
+}
+
+function beginSignature(e){
+  if(!signaturePadReady) return;
+  e.preventDefault();
+  signatureDrawing = true;
+  const p = getSignaturePos(e);
+  signatureCtx.beginPath();
+  signatureCtx.moveTo(p.x, p.y);
+}
+
+function moveSignature(e){
+  if(!signatureDrawing || !signaturePadReady) return;
+  e.preventDefault();
+  const p = getSignaturePos(e);
+  signatureMoved = true;
+  signatureCtx.lineTo(p.x, p.y);
+  signatureCtx.stroke();
+}
+
+function endSignature(){
+  signatureDrawing = false;
+}
+
+function clearSignature(){
+  if(!signaturePadReady) return;
+  signatureMoved = false;
+  drawSignatureGuide();
+  const status = document.getElementById("signatureStatus");
+  if(status) status.textContent = "Unterschrift gelöscht.";
+  const preview = document.getElementById("signaturePreview");
+  if(preview) preview.classList.remove("show");
+}
+
+function saveSignature(){
+  if(!signaturePadReady) return;
+  const status = document.getElementById("signatureStatus");
+  if(!signatureMoved){
+    if(status) status.textContent = "Bitte erst unterschreiben 😄";
+    return;
+  }
+  const img = document.getElementById("signatureImage");
+  const preview = document.getElementById("signaturePreview");
+  if(img) img.src = signatureCanvasEl.toDataURL("image/png");
+  if(preview) preview.classList.add("show");
+  if(status) status.textContent = "Unterschrift gespeichert 💗";
+  launchHearts();
+}
+
+document.addEventListener("pointerdown", function(e){
+  if(e.target && e.target.id === "signatureCanvas") beginSignature(e);
+});
+document.addEventListener("pointermove", function(e){
+  if(signatureDrawing && e.target && e.target.id === "signatureCanvas") moveSignature(e);
+});
+document.addEventListener("pointerup", endSignature);
+document.addEventListener("pointercancel", endSignature);
+window.addEventListener("resize", function(){
+  if(document.getElementById("signatureCanvas")) initSignaturePad();
+});
+
+setGuidePose("welcome");
+setSpice(5);
+setDesire(7);
+updateProgress(0);
+updateGuide(0);
+updateScore();
+</script>
+</body>
+</html>
